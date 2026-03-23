@@ -1,0 +1,1669 @@
+@prefix : <http://www.semanticweb.org/garci/ontologies/2026/2/untitled-ontology-4/> .
+@prefix ns1: <http://www.w3.org/2003/11/swrl#> .
+@prefix ns2: <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ns2:isRuleEnabled a owl:AnnotationProperty .
+
+<http://www.semanticweb.org/garci/ontologies/2026/2/untitled-ontology-4> a owl:Ontology .
+
+:Ancelotti a owl:NamedIndividual ;
+    :entrena-a-equipo :RealMadrid .
+
+:Araujo a :Defensa,
+        owl:NamedIndividual ;
+    :juega-en-equipo :BarcelonaFC ;
+    :provoca-tarjeta-roja :Ev_Roja_1 .
+
+:Bellingham a :Centrocampista,
+        owl:NamedIndividual ;
+    :juega-en-equipo :RealMadrid ;
+    :marca-gol :Ev_Gol_3 .
+
+:Courtois a :Portero,
+        owl:NamedIndividual ;
+    :juega-en-equipo :RealMadrid .
+
+:Gavi a :Centrocampista,
+        owl:NamedIndividual ;
+    :juega-en-equipo :BarcelonaFC ;
+    :provoca-tarjeta-amarilla :Ev_Amarilla_1 .
+
+:Gil_Manzano a owl:NamedIndividual ;
+    :arbitra-partido :Clasico_Vuelta .
+
+:Hansi_Flick a :Entrenador,
+        owl:NamedIndividual ;
+    :provoca-falta :Falta_01 .
+
+:Kounde a :Defensa,
+        owl:NamedIndividual ;
+    :juega-en-equipo :BarcelonaFC .
+
+:Lamin a :Delantero,
+        owl:NamedIndividual ;
+    :juega-en-equipo :BarcelonaFC ;
+    :marca-gol :Golazo .
+
+:Lewandowski a :Delantero,
+        owl:NamedIndividual ;
+    :juega-en-equipo :BarcelonaFC ;
+    :marca-gol :Ev_Gol_2 .
+
+:Mateu_Lahoz a owl:NamedIndividual ;
+    :arbitra-partido :Clasico_Ida .
+
+:Militao a :Defensa,
+        owl:NamedIndividual ;
+    :juega-en-equipo :RealMadrid .
+
+:Modric a :Centrocampista,
+        owl:NamedIndividual ;
+    :juega-en-equipo :RealMadrid ;
+    :provoca-tarjeta-amarilla :Ev_Amarilla_2 .
+
+:Pedri a :Centrocampista,
+        owl:NamedIndividual ;
+    :juega-en-equipo :BarcelonaFC ;
+    :provoca-falta :Ev_Falta_2 .
+
+:Rudiger a :Defensa,
+        owl:NamedIndividual ;
+    :juega-en-equipo :RealMadrid ;
+    :provoca-falta :Ev_Falta_1 .
+
+:Ter_Stegen a :Portero,
+        owl:NamedIndividual ;
+    :juega-en-equipo :BarcelonaFC .
+
+:Vinicius a :Delantero,
+        owl:NamedIndividual ;
+    :juega-en-equipo :RealMadrid ;
+    :marca-gol :Ev_Gol_1 .
+
+:Xavi a owl:NamedIndividual ;
+    :entrena-a-equipo :BarcelonaFC .
+
+:competicion-tiene-partido a owl:ObjectProperty ;
+    rdfs:domain :Competicion ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    owl:inverseOf :partido-pertenece-a-competicion .
+
+:convocado a owl:DatatypeProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:fecha a owl:DatatypeProperty ;
+    rdfs:domain :Competicion,
+        :Partido ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:gana-competicion a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Equipo ;
+    rdfs:range :Competicion ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:minuto a owl:DatatypeProperty ;
+    rdfs:domain :Falta,
+        :Gol ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:minutosJugados a owl:DatatypeProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range xsd:float ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:nombre a owl:DatatypeProperty ;
+    rdfs:domain :Competicion,
+        :Equipo,
+        :Persona ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:numeroEquiposCompeticion a owl:DatatypeProperty ;
+    rdfs:domain :Competicion ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:numeroFaltasCometidas a owl:DatatypeProperty ;
+    rdfs:domain :Entrenador,
+        :Jugador ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:numeroGoles a owl:DatatypeProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:numeroPartidosArbitrados a owl:DatatypeProperty ;
+    rdfs:domain :Arbitro ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:numeroPartidosCompeticion a owl:DatatypeProperty ;
+    rdfs:domain :Competicion ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:numeroPartidosJugados a owl:DatatypeProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:numeroTotalGoles a owl:DatatypeProperty ;
+    rdfs:domain :Partido ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:resultado a owl:DatatypeProperty ;
+    rdfs:domain :Partido ;
+    rdfs:range xsd:int ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+:Ev_Amarilla_1 a owl:NamedIndividual ;
+    :tarjeta-amarilla-provocada-en :Clasico_Ida .
+
+:Ev_Amarilla_2 a owl:NamedIndividual ;
+    :tarjeta-amarilla-provocada-en :Clasico_Vuelta .
+
+:Ev_Falta_1 a owl:NamedIndividual ;
+    :falta-provocada-en :Clasico_Vuelta .
+
+:Ev_Falta_2 a owl:NamedIndividual ;
+    :falta-provocada-en :Clasico_Vuelta .
+
+:Ev_Gol_1 a owl:NamedIndividual ;
+    :gol-provocado-en :Clasico_Ida .
+
+:Ev_Gol_2 a owl:NamedIndividual ;
+    :gol-provocado-en :Clasico_Ida .
+
+:Ev_Gol_3 a owl:NamedIndividual ;
+    :gol-provocado-en :Clasico_Vuelta .
+
+:Ev_Roja_1 a owl:NamedIndividual ;
+    :tarjeta-roja-provocada-en :Clasico_Ida .
+
+:Falta_01 a :Falta,
+        owl:NamedIndividual ;
+    :falta-provocada-en :PartidoFinal .
+
+:Golazo a :Gol,
+        owl:NamedIndividual ;
+    :gol-provocado-en :PartidoFinal .
+
+:arbitra-partido a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Arbitro ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :participa-en-partido ;
+    owl:inverseOf :arbitrado-por .
+
+:gana-partido a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Equipo ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:gol-provocado-por a owl:ObjectProperty ;
+    rdfs:domain :Gol ;
+    rdfs:range :Persona ;
+    rdfs:subPropertyOf :evento-provocado-por ;
+    owl:inverseOf :marca-gol .
+
+:partido-pertenece-a-competicion a owl:ObjectProperty ;
+    rdfs:domain :Partido ;
+    rdfs:range :Competicion ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:tarjeta-amarilla-provocada-en a owl:ObjectProperty ;
+    rdfs:domain :TarjetaAmarilla ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :falta-provocada-en .
+
+:tarjeta-roja-provocada-en a owl:ObjectProperty ;
+    rdfs:domain :TarjetaRoja ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :falta-provocada-en .
+
+:PartidoFinal a :Partido,
+        owl:NamedIndividual .
+
+:equipo-tiene a owl:ObjectProperty ;
+    rdfs:domain :Equipo ;
+    rdfs:range :Persona ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:evento-provocado-por a owl:ObjectProperty ;
+    rdfs:domain :Evento ;
+    rdfs:range :Persona ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:juega-como-centrocampista-suplente a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :juega-como-suplente .
+
+:juega-como-defensa-suplente a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :juega-como-suplente .
+
+:juega-como-delantero-suplente a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :juega-como-suplente .
+
+:juega-como-portero-suplente a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :juega-como-suplente .
+
+:jugado-por a owl:ObjectProperty ;
+    rdfs:domain :Partido ;
+    rdfs:range :Equipo ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:provoca-tarjeta-amarilla a owl:ObjectProperty ;
+    rdfs:domain :Persona ;
+    rdfs:range :TarjetaAmarilla ;
+    rdfs:subPropertyOf :provoca-falta ;
+    owl:inverseOf :tarjeta-amarilla-provocada-por .
+
+:provoca-tarjeta-roja a owl:ObjectProperty ;
+    rdfs:domain :Persona ;
+    rdfs:range :TarjetaRoja ;
+    rdfs:subPropertyOf :provoca-falta ;
+    owl:inverseOf :tarjeta-roja-provocada-por .
+
+:tarjeta-amarilla-provocada-por a owl:ObjectProperty ;
+    rdfs:domain :TarjetaAmarilla ;
+    rdfs:range :Persona ;
+    rdfs:subPropertyOf :falta-provocada-por .
+
+:tarjeta-roja-provocada-por a owl:ObjectProperty ;
+    rdfs:domain :TarjetaRoja ;
+    rdfs:range :Persona ;
+    rdfs:subPropertyOf :falta-provocada-por .
+
+:z a ns1:Variable .
+
+:arbitrado-por a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Partido ;
+    rdfs:range :Arbitro ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:entrena-a-equipo a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain :Entrenador ;
+    rdfs:range :Equipo ;
+    rdfs:subPropertyOf :pertenece-a-equipo ;
+    owl:inverseOf :tiene-entrenador .
+
+:evento-provocado-en a owl:ObjectProperty ;
+    rdfs:domain :Evento ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:falta-provocada-por a owl:ObjectProperty ;
+    rdfs:domain :Falta ;
+    rdfs:range :Persona ;
+    rdfs:subPropertyOf :evento-provocado-por ;
+    owl:inverseOf :provoca-falta .
+
+:juega-como-centrocampista-titular a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :juega-como-titular .
+
+:juega-como-defensa-titular a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :juega-como-titular .
+
+:juega-como-delantero-titular a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :juega-como-titular .
+
+:juega-como-portero-titular a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :juega-como-titular .
+
+:pertenece-a-equipo a owl:ObjectProperty ;
+    rdfs:domain :Persona ;
+    rdfs:range :Equipo ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:provoca-evento a owl:ObjectProperty ;
+    rdfs:domain :Persona ;
+    rdfs:range :Evento ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:falta-provocada-en a owl:ObjectProperty ;
+    rdfs:domain :Falta ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :evento-provocado-en .
+
+:juega-como-suplente a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :juega-partido .
+
+:juega-como-titular a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :juega-partido .
+
+:tiene-entrenador a owl:ObjectProperty ;
+    rdfs:domain :Equipo ;
+    rdfs:range :Entrenador ;
+    rdfs:subPropertyOf :equipo-tiene .
+
+:tiene-jugador a owl:ObjectProperty ;
+    rdfs:domain :Equipo ;
+    rdfs:range :Jugador ;
+    rdfs:subPropertyOf :equipo-tiene .
+
+:Arbitro a owl:Class ;
+    rdfs:subClassOf :Persona .
+
+:Clasico_Ida a owl:NamedIndividual .
+
+:Clasico_Vuelta a owl:NamedIndividual .
+
+:Portero a owl:Class ;
+    rdfs:subClassOf :Jugador .
+
+:entrena-en-partido a owl:ObjectProperty ;
+    rdfs:domain :Entrenador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :participa-en-partido .
+
+:gol-provocado-en a owl:ObjectProperty ;
+    rdfs:domain :Gol ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :evento-provocado-en .
+
+:Delantero a owl:Class ;
+    rdfs:subClassOf :Jugador .
+
+:TarjetaAmarilla a owl:Class ;
+    rdfs:subClassOf :Falta ;
+    owl:disjointWith :TarjetaRoja .
+
+:c a ns1:Variable .
+
+:f a ns1:Variable .
+
+:participa-en-partido a owl:ObjectProperty ;
+    rdfs:domain :Persona ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+:provoca-falta a owl:ObjectProperty ;
+    rdfs:domain :Persona ;
+    rdfs:range :Falta ;
+    rdfs:subPropertyOf :provoca-evento .
+
+:Centrocampista a owl:Class ;
+    rdfs:subClassOf :Jugador .
+
+:Defensa a owl:Class ;
+    rdfs:subClassOf :Jugador .
+
+:Evento a owl:Class .
+
+:RealMadrid a owl:NamedIndividual .
+
+:TarjetaRoja a owl:Class ;
+    rdfs:subClassOf :Falta .
+
+:marca-gol a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Gol ;
+    rdfs:subPropertyOf :provoca-evento .
+
+:BarcelonaFC a :Equipo,
+        owl:NamedIndividual .
+
+:Competicion a owl:Class .
+
+:juega-partido a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf :participa-en-partido .
+
+:Entrenador a owl:Class ;
+    rdfs:subClassOf :Persona .
+
+:Falta a owl:Class ;
+    rdfs:subClassOf :Evento ;
+    owl:disjointWith :Gol .
+
+:juega-en-equipo a owl:ObjectProperty ;
+    rdfs:domain :Jugador ;
+    rdfs:range :Equipo ;
+    rdfs:subPropertyOf :pertenece-a-equipo ;
+    owl:inverseOf :tiene-jugador .
+
+:Gol a owl:Class ;
+    rdfs:subClassOf :Evento .
+
+:t a ns1:Variable .
+
+:g a ns1:Variable .
+
+:equipo-participa-en-partido a owl:ObjectProperty ;
+    rdfs:domain :Equipo ;
+    rdfs:range :Partido ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    owl:inverseOf :jugado-por .
+
+:j a ns1:Variable .
+
+:Equipo a owl:Class .
+
+:Persona a owl:Class .
+
+:e a ns1:Variable .
+
+:Jugador a owl:Class ;
+    rdfs:subClassOf :Persona .
+
+:m a ns1:Variable .
+
+:Partido a owl:Class .
+
+:y a ns1:Variable .
+
+:p a ns1:Variable .
+
+:x a ns1:Variable .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :Competicion :Equipo :Evento :Partido :Persona ) .
+
+[] a ns1:Imp ;
+    rdfs:label "Entrenador_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :entrena-a-equipo ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Entrenador ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "equipo-participa-en-partido_9" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :entrena-en-partido ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :x ;
+                            ns1:argument2 :z ;
+                            ns1:propertyPredicate :entrena-a-equipo ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :z ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Entrenador_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :entrena-en-partido ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Entrenador ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "juega-partido_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :e ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :x ;
+                            ns1:argument2 :e ;
+                            ns1:propertyPredicate :juega-en-equipo ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :juega-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Equipo_3" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Equipo ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Falta_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :y ;
+                    ns1:argument2 :x ;
+                    ns1:propertyPredicate :falta-provocada-por ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :y ;
+                    ns1:classPredicate :Falta ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "equipo-participa-en-partido_9" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :gana-partido ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :y ;
+                    ns1:argument2 :x ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Gol_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :y ;
+                    ns1:argument2 :x ;
+                    ns1:propertyPredicate :gol-provocado-por ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :y ;
+                    ns1:classPredicate :Gol ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "equipo-participa-en-partido_6" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :j ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :juega-como-centrocampista-suplente ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :j ;
+                            ns1:argument2 :e ;
+                            ns1:propertyPredicate :juega-en-equipo ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :e ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Centrocampista_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :juega-como-centrocampista-suplente ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Centrocampista ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "equipo-participa-en-partido_5" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :j ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :juega-como-centrocampista-titular ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :j ;
+                            ns1:argument2 :e ;
+                            ns1:propertyPredicate :juega-en-equipo ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :e ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Centrocampista_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :juega-como-centrocampista-titular ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Centrocampista ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "equipo-participa-en-partido_4" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :j ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :juega-como-defensa-suplente ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :j ;
+                            ns1:argument2 :e ;
+                            ns1:propertyPredicate :juega-en-equipo ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :e ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Defensa_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :juega-como-defensa-suplente ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Defensa ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "equipo-participa-en-partido_3" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :j ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :juega-como-defensa-titular ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :j ;
+                            ns1:argument2 :e ;
+                            ns1:propertyPredicate :juega-en-equipo ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :e ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Defensa_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :juega-como-defensa-titular ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Defensa ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "equipo-participa-en-partido_8" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :j ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :juega-como-delantero-suplente ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :j ;
+                            ns1:argument2 :e ;
+                            ns1:propertyPredicate :juega-en-equipo ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :e ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "juega-como-portero-titular_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :p ;
+                    ns1:classPredicate :Portero ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :g ;
+                            ns1:classPredicate :Gol ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 :p ;
+                                    ns1:argument2 :g ;
+                                    ns1:propertyPredicate :marca-gol ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :g ;
+                                            ns1:argument2 :m ;
+                                            ns1:propertyPredicate :gol-provocado-en ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :p ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :juega-como-portero-titular ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Delantero_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :juega-como-delantero-suplente ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Delantero ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "juega-como-delantero-titular_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :p ;
+                    ns1:classPredicate :Delantero ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :g ;
+                            ns1:classPredicate :Gol ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 :p ;
+                                    ns1:argument2 :g ;
+                                    ns1:propertyPredicate :marca-gol ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :g ;
+                                            ns1:argument2 :m ;
+                                            ns1:propertyPredicate :gol-provocado-en ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :p ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :juega-como-delantero-titular ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "equipo-participa-en-partido_7" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :j ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :juega-como-delantero-titular ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :j ;
+                            ns1:argument2 :e ;
+                            ns1:propertyPredicate :juega-en-equipo ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :e ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Delantero_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :juega-como-delantero-titular ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Delantero ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "equipo-participa-en-partido_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :j ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :juega-como-portero-suplente ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :j ;
+                            ns1:argument2 :e ;
+                            ns1:propertyPredicate :juega-en-equipo ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :e ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Portero_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :juega-como-portero-suplente ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Portero ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "equipo-participa-en-partido_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :j ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :juega-como-portero-titular ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :j ;
+                            ns1:argument2 :e ;
+                            ns1:propertyPredicate :juega-en-equipo ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :e ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Portero_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :juega-como-portero-titular ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Portero ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Jugador_3" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :juega-en-equipo ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Jugador ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Jugador_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :juega-partido ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Jugador ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Partido_3" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :jugado-por ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Gol_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :marca-gol ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :y ;
+                    ns1:classPredicate :Gol ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Partido_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :y ;
+                    ns1:argument2 :x ;
+                    ns1:propertyPredicate :participa-en-partido ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Equipo_4" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :y ;
+                    ns1:argument2 :x ;
+                    ns1:propertyPredicate :pertenece-a-equipo ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Equipo ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Falta_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :provoca-falta ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :y ;
+                    ns1:classPredicate :Falta ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "TarjetaAmarilla_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :provoca-tarjeta-amarilla ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :y ;
+                    ns1:classPredicate :TarjetaAmarilla ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "TarjetaRoja_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :provoca-tarjeta-roja ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :y ;
+                    ns1:classPredicate :TarjetaRoja ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "TarjetaAmarilla_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :y ;
+                    ns1:argument2 :x ;
+                    ns1:propertyPredicate :tarjeta-amarilla-provocada-por ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :y ;
+                    ns1:classPredicate :TarjetaAmarilla ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "TarjetaRoja_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :y ;
+                    ns1:argument2 :x ;
+                    ns1:propertyPredicate :tarjeta-roja-provocada-por ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :y ;
+                    ns1:classPredicate :TarjetaRoja ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Equipo_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :tiene-entrenador ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Equipo ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "juega-partido_4" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :p ;
+                    ns1:classPredicate :Jugador ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :t ;
+                            ns1:classPredicate :TarjetaAmarilla ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 :m ;
+                                    ns1:classPredicate :Partido ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :p ;
+                                            ns1:argument2 :t ;
+                                            ns1:propertyPredicate :provoca-tarjeta-amarilla ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 :t ;
+                                                    ns1:argument2 :m ;
+                                                    ns1:propertyPredicate :tarjeta-amarilla-provocada-en ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :p ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :juega-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Entrenador_3" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :y ;
+                    ns1:argument2 :x ;
+                    ns1:propertyPredicate :tiene-entrenador ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Entrenador ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Equipo_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :tiene-jugador ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Equipo ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Jugador_4" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :y ;
+                    ns1:argument2 :x ;
+                    ns1:propertyPredicate :tiene-jugador ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Jugador ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "entrena-en-partido_3" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :c ;
+                    ns1:classPredicate :Entrenador ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :f ;
+                            ns1:classPredicate :Falta ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 :m ;
+                                    ns1:classPredicate :Partido ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :c ;
+                                            ns1:argument2 :f ;
+                                            ns1:propertyPredicate :provoca-falta ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 :f ;
+                                                    ns1:argument2 :m ;
+                                                    ns1:propertyPredicate :falta-provocada-en ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :c ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :entrena-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "entrena-en-partido_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :t ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :t ;
+                            ns1:argument2 :c ;
+                            ns1:propertyPredicate :tiene-entrenador ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 :c ;
+                                    ns1:classPredicate :Entrenador ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:ClassAtom ;
+                                            ns1:argument1 :m ;
+                                            ns1:classPredicate :Partido ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :c ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :entrena-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "equipo-participa-en-partido_10" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :p ;
+                    ns1:classPredicate :Jugador ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :t ;
+                            ns1:classPredicate :Equipo ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 :m ;
+                                    ns1:classPredicate :Partido ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :p ;
+                                            ns1:argument2 :t ;
+                                            ns1:propertyPredicate :juega-en-equipo ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 :p ;
+                                                    ns1:argument2 :m ;
+                                                    ns1:propertyPredicate :juega-partido ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :t ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "juega-como-centrocampista-titular_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :p ;
+                    ns1:classPredicate :Centrocampista ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :g ;
+                            ns1:classPredicate :Gol ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 :p ;
+                                    ns1:argument2 :g ;
+                                    ns1:propertyPredicate :marca-gol ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :g ;
+                                            ns1:argument2 :m ;
+                                            ns1:propertyPredicate :gol-provocado-en ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :p ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :juega-como-centrocampista-titular ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "participa-en-partido_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :p ;
+                    ns1:classPredicate :Persona ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :e ;
+                            ns1:classPredicate :Evento ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 :m ;
+                                    ns1:classPredicate :Partido ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :p ;
+                                            ns1:argument2 :e ;
+                                            ns1:propertyPredicate :provoca-evento ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 :e ;
+                                                    ns1:argument2 :m ;
+                                                    ns1:propertyPredicate :evento-provocado-en ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :p ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "participa-en-partido_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :p ;
+                    ns1:classPredicate :Persona ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :f ;
+                            ns1:classPredicate :Falta ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 :m ;
+                                    ns1:classPredicate :Partido ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :p ;
+                                            ns1:argument2 :f ;
+                                            ns1:propertyPredicate :provoca-falta ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 :f ;
+                                                    ns1:argument2 :m ;
+                                                    ns1:propertyPredicate :falta-provocada-en ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :p ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :participa-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "juega-partido_5" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :p ;
+                    ns1:classPredicate :Jugador ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :t ;
+                            ns1:classPredicate :TarjetaRoja ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 :m ;
+                                    ns1:classPredicate :Partido ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :p ;
+                                            ns1:argument2 :t ;
+                                            ns1:propertyPredicate :provoca-tarjeta-roja ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 :t ;
+                                                    ns1:argument2 :m ;
+                                                    ns1:propertyPredicate :tarjeta-roja-provocada-en ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :p ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :juega-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "juega-partido_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :t ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :t ;
+                            ns1:argument2 :p ;
+                            ns1:propertyPredicate :tiene-jugador ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 :p ;
+                                    ns1:classPredicate :Jugador ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:ClassAtom ;
+                                            ns1:argument1 :m ;
+                                            ns1:classPredicate :Partido ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :p ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :juega-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Arbitro_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :arbitra-partido ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Arbitro ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "juega-partido_3" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :p ;
+                    ns1:classPredicate :Jugador ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :g ;
+                            ns1:classPredicate :Gol ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 :m ;
+                                    ns1:classPredicate :Partido ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :p ;
+                                            ns1:argument2 :g ;
+                                            ns1:propertyPredicate :marca-gol ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 :g ;
+                                                    ns1:argument2 :m ;
+                                                    ns1:propertyPredicate :gol-provocado-en ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :p ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :juega-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Partido_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate :arbitrado-por ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "Arbitro_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :y ;
+                    ns1:argument2 :x ;
+                    ns1:propertyPredicate :arbitrado-por ] ;
+            rdf:rest () ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate :Arbitro ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "entrena-en-partido_2" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :e ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :equipo-participa-en-partido ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :x ;
+                            ns1:argument2 :e ;
+                            ns1:propertyPredicate :entrena-a-equipo ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :p ;
+                    ns1:propertyPredicate :entrena-en-partido ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "juega-como-defensa-titular_1" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :p ;
+                    ns1:classPredicate :Defensa ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :g ;
+                            ns1:classPredicate :Gol ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 :p ;
+                                    ns1:argument2 :g ;
+                                    ns1:propertyPredicate :marca-gol ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :g ;
+                                            ns1:argument2 :m ;
+                                            ns1:propertyPredicate :gol-provocado-en ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :p ;
+                    ns1:argument2 :m ;
+                    ns1:propertyPredicate :juega-como-defensa-titular ] ;
+            rdf:rest () ] .
+

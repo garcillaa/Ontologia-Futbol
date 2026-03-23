@@ -1,0 +1,15 @@
+Nombre,Posicion_Exacta,Relacion,Entidad_Destino
+Courtois,Portero,juega-en-equipo,RealMadrid
+Rudiger,Defensa,juega-en-equipo,RealMadrid
+Militao,Defensa,juega-en-equipo,RealMadrid
+Modric,Centrocampista,juega-en-equipo,RealMadrid
+Bellingham,Centrocampista,juega-en-equipo,RealMadrid
+Vinicius,Delantero,juega-en-equipo,RealMadrid
+Ter_Stegen,Portero,juega-en-equipo,BarcelonaFC
+Araujo,Defensa,juega-en-equipo,BarcelonaFC
+Kounde,Defensa,juega-en-equipo,BarcelonaFC
+Pedri,Centrocampista,juega-en-equipo,BarcelonaFC
+Gavi,Centrocampista,juega-en-equipo,BarcelonaFC
+Lewandowski,Delantero,juega-en-equipo,BarcelonaFC
+Ancelotti,Ninguna,entrena-a-equipo,RealMadrid
+Xavi,Ninguna,entrena-a-equipo,BarcelonaFC

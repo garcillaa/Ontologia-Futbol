@@ -1,0 +1,9 @@
+Sujeto,Relacion_Sujeto_Evento,Evento_ID,Relacion_Evento_Partido,Partido
+Vinicius,marca-gol,Ev_Gol_1,gol-provocado-en,Clasico_Ida
+Lewandowski,marca-gol,Ev_Gol_2,gol-provocado-en,Clasico_Ida
+Araujo,provoca-tarjeta-roja,Ev_Roja_1,tarjeta-roja-provocada-en,Clasico_Ida
+Gavi,provoca-tarjeta-amarilla,Ev_Amarilla_1,tarjeta-amarilla-provocada-en,Clasico_Ida
+Bellingham,marca-gol,Ev_Gol_3,gol-provocado-en,Clasico_Vuelta
+Rudiger,provoca-falta,Ev_Falta_1,falta-provocada-en,Clasico_Vuelta
+Pedri,provoca-falta,Ev_Falta_2,falta-provocada-en,Clasico_Vuelta
+Modric,provoca-tarjeta-amarilla,Ev_Amarilla_2,tarjeta-amarilla-provocada-en,Clasico_Vuelta

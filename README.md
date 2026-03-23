@@ -115,7 +115,7 @@ a partir de esto. Por ejemplo, inserta la relación `Courtois, juega-en-equipo, 
 Al encender el Reasoner, este utilizará el dominio y rango de juega-en-equipo para inferir
 automáticamente las clases y jerarquías correspondientes.
 
-### 1. Lógica de Separación de Datos
+### 2. Lógica de Separación de Datos
 
 Es la manera más simple que se me ha ocurrido para modelar todas las relaciones en el mínimo número
 de csvs posibles, puesto que hacerlo en 1 todo sería más caótico. De esta manera:

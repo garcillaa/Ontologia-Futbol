@@ -2161,22 +2161,6 @@ ns2:isRuleEnabled rdf:type owl:AnnotationProperty .
                    :titularidad-en :Trofeo_Vendimia .
 
 
-###  http://www.semanticweb.org/garci/ontologies/2026/2/untitled-ontology-4/Ev_Victoria_UD
-:Ev_Victoria_UD rdf:type owl:NamedIndividual ,
-                         :Partido ,
-                         [ rdf:type owl:Restriction ;
-                           owl:onProperty :arbitrado-por ;
-                           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                           owl:onClass :Persona
-                         ] ,
-                         [ rdf:type owl:Restriction ;
-                           owl:onProperty :jugado-por ;
-                           owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
-                           owl:onClass :Equipo
-                         ] ;
-                :victoria-en :Trofeo_Vendimia .
-
-
 ###  http://www.semanticweb.org/garci/ontologies/2026/2/untitled-ontology-4/Falta_01
 :Falta_01 rdf:type owl:NamedIndividual ,
                    :Evento ,
@@ -3044,8 +3028,7 @@ ns2:isRuleEnabled rdf:type owl:AnnotationProperty .
                                :Paco_Botas ,
                                :Pepe_Tractor ,
                                :Ruben_Tomate ;
-                 :gana-partido :Ev_Victoria_UD ,
-                               :Trofeo_Vendimia ;
+                 :gana-partido :Trofeo_Vendimia ;
                  :tiene-entrenador :Mister_Eusebio ;
                  :tiene-jugador :Antonio_Morcilla ,
                                 :Carlos_Cebolla ,
@@ -3474,6 +3457,153 @@ ns2:isRuleEnabled rdf:type owl:AnnotationProperty .
 :z rdf:type ns1:Variable .
 
 :j rdf:type ns1:Variable .
+
+[ ns2:isRuleEnabled "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "TarjetaRoja_1" ;
+   rdf:type ns1:Imp ;
+   ns1:body [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
+                          ns1:propertyPredicate :provoca-tarjeta-roja ;
+                          ns1:argument1 :x ;
+                          ns1:argument2 :y
+                        ] ;
+              rdf:rest rdf:nil
+            ] ;
+   ns1:head [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:ClassAtom ;
+                          ns1:classPredicate :TarjetaRoja ;
+                          ns1:argument1 :y
+                        ] ;
+              rdf:rest rdf:nil
+            ]
+ ] .
+
+[ ns2:isRuleEnabled "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "TarjetaAmarilla_2" ;
+   rdf:type ns1:Imp ;
+   ns1:body [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
+                          ns1:propertyPredicate :tarjeta-amarilla-provocada-por ;
+                          ns1:argument1 :y ;
+                          ns1:argument2 :x
+                        ] ;
+              rdf:rest rdf:nil
+            ] ;
+   ns1:head [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:ClassAtom ;
+                          ns1:classPredicate :TarjetaAmarilla ;
+                          ns1:argument1 :y
+                        ] ;
+              rdf:rest rdf:nil
+            ]
+ ] .
+
+[ ns2:isRuleEnabled "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "TarjetaRoja_2" ;
+   rdf:type ns1:Imp ;
+   ns1:body [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
+                          ns1:propertyPredicate :tarjeta-roja-provocada-por ;
+                          ns1:argument1 :y ;
+                          ns1:argument2 :x
+                        ] ;
+              rdf:rest rdf:nil
+            ] ;
+   ns1:head [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:ClassAtom ;
+                          ns1:classPredicate :TarjetaRoja ;
+                          ns1:argument1 :y
+                        ] ;
+              rdf:rest rdf:nil
+            ]
+ ] .
+
+[ ns2:isRuleEnabled "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "Equipo_1" ;
+   rdf:type ns1:Imp ;
+   ns1:body [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
+                          ns1:propertyPredicate :tiene-entrenador ;
+                          ns1:argument1 :x ;
+                          ns1:argument2 :y
+                        ] ;
+              rdf:rest rdf:nil
+            ] ;
+   ns1:head [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:ClassAtom ;
+                          ns1:classPredicate :Equipo ;
+                          ns1:argument1 :x
+                        ] ;
+              rdf:rest rdf:nil
+            ]
+ ] .
+
+[ ns2:isRuleEnabled "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "Entrenador_3" ;
+   rdf:type ns1:Imp ;
+   ns1:body [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
+                          ns1:propertyPredicate :tiene-entrenador ;
+                          ns1:argument1 :y ;
+                          ns1:argument2 :x
+                        ] ;
+              rdf:rest rdf:nil
+            ] ;
+   ns1:head [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:ClassAtom ;
+                          ns1:classPredicate :Entrenador ;
+                          ns1:argument1 :x
+                        ] ;
+              rdf:rest rdf:nil
+            ]
+ ] .
+
+[ ns2:isRuleEnabled "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "Equipo_2" ;
+   rdf:type ns1:Imp ;
+   ns1:body [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
+                          ns1:propertyPredicate :tiene-jugador ;
+                          ns1:argument1 :x ;
+                          ns1:argument2 :y
+                        ] ;
+              rdf:rest rdf:nil
+            ] ;
+   ns1:head [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:ClassAtom ;
+                          ns1:classPredicate :Equipo ;
+                          ns1:argument1 :x
+                        ] ;
+              rdf:rest rdf:nil
+            ]
+ ] .
+
+[ ns2:isRuleEnabled "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "Jugador_4" ;
+   rdf:type ns1:Imp ;
+   ns1:body [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
+                          ns1:propertyPredicate :tiene-jugador ;
+                          ns1:argument1 :y ;
+                          ns1:argument2 :x
+                        ] ;
+              rdf:rest rdf:nil
+            ] ;
+   ns1:head [ rdf:type ns1:AtomList ;
+              rdf:first [ rdf:type ns1:ClassAtom ;
+                          ns1:classPredicate :Jugador ;
+                          ns1:argument1 :x
+                        ] ;
+              rdf:rest rdf:nil
+            ]
+ ] .
 
 [ ns2:isRuleEnabled "true"^^xsd:boolean ;
    rdfs:comment "" ;
@@ -4890,153 +5020,6 @@ ns2:isRuleEnabled rdf:type owl:AnnotationProperty .
               rdf:first [ rdf:type ns1:ClassAtom ;
                           ns1:classPredicate :TarjetaAmarilla ;
                           ns1:argument1 :y
-                        ] ;
-              rdf:rest rdf:nil
-            ]
- ] .
-
-[ ns2:isRuleEnabled "true"^^xsd:boolean ;
-   rdfs:comment "" ;
-   rdfs:label "TarjetaRoja_1" ;
-   rdf:type ns1:Imp ;
-   ns1:body [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
-                          ns1:propertyPredicate :provoca-tarjeta-roja ;
-                          ns1:argument1 :x ;
-                          ns1:argument2 :y
-                        ] ;
-              rdf:rest rdf:nil
-            ] ;
-   ns1:head [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:ClassAtom ;
-                          ns1:classPredicate :TarjetaRoja ;
-                          ns1:argument1 :y
-                        ] ;
-              rdf:rest rdf:nil
-            ]
- ] .
-
-[ ns2:isRuleEnabled "true"^^xsd:boolean ;
-   rdfs:comment "" ;
-   rdfs:label "TarjetaAmarilla_2" ;
-   rdf:type ns1:Imp ;
-   ns1:body [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
-                          ns1:propertyPredicate :tarjeta-amarilla-provocada-por ;
-                          ns1:argument1 :y ;
-                          ns1:argument2 :x
-                        ] ;
-              rdf:rest rdf:nil
-            ] ;
-   ns1:head [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:ClassAtom ;
-                          ns1:classPredicate :TarjetaAmarilla ;
-                          ns1:argument1 :y
-                        ] ;
-              rdf:rest rdf:nil
-            ]
- ] .
-
-[ ns2:isRuleEnabled "true"^^xsd:boolean ;
-   rdfs:comment "" ;
-   rdfs:label "TarjetaRoja_2" ;
-   rdf:type ns1:Imp ;
-   ns1:body [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
-                          ns1:propertyPredicate :tarjeta-roja-provocada-por ;
-                          ns1:argument1 :y ;
-                          ns1:argument2 :x
-                        ] ;
-              rdf:rest rdf:nil
-            ] ;
-   ns1:head [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:ClassAtom ;
-                          ns1:classPredicate :TarjetaRoja ;
-                          ns1:argument1 :y
-                        ] ;
-              rdf:rest rdf:nil
-            ]
- ] .
-
-[ ns2:isRuleEnabled "true"^^xsd:boolean ;
-   rdfs:comment "" ;
-   rdfs:label "Equipo_1" ;
-   rdf:type ns1:Imp ;
-   ns1:body [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
-                          ns1:propertyPredicate :tiene-entrenador ;
-                          ns1:argument1 :x ;
-                          ns1:argument2 :y
-                        ] ;
-              rdf:rest rdf:nil
-            ] ;
-   ns1:head [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:ClassAtom ;
-                          ns1:classPredicate :Equipo ;
-                          ns1:argument1 :x
-                        ] ;
-              rdf:rest rdf:nil
-            ]
- ] .
-
-[ ns2:isRuleEnabled "true"^^xsd:boolean ;
-   rdfs:comment "" ;
-   rdfs:label "Entrenador_3" ;
-   rdf:type ns1:Imp ;
-   ns1:body [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
-                          ns1:propertyPredicate :tiene-entrenador ;
-                          ns1:argument1 :y ;
-                          ns1:argument2 :x
-                        ] ;
-              rdf:rest rdf:nil
-            ] ;
-   ns1:head [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:ClassAtom ;
-                          ns1:classPredicate :Entrenador ;
-                          ns1:argument1 :x
-                        ] ;
-              rdf:rest rdf:nil
-            ]
- ] .
-
-[ ns2:isRuleEnabled "true"^^xsd:boolean ;
-   rdfs:comment "" ;
-   rdfs:label "Equipo_2" ;
-   rdf:type ns1:Imp ;
-   ns1:body [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
-                          ns1:propertyPredicate :tiene-jugador ;
-                          ns1:argument1 :x ;
-                          ns1:argument2 :y
-                        ] ;
-              rdf:rest rdf:nil
-            ] ;
-   ns1:head [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:ClassAtom ;
-                          ns1:classPredicate :Equipo ;
-                          ns1:argument1 :x
-                        ] ;
-              rdf:rest rdf:nil
-            ]
- ] .
-
-[ ns2:isRuleEnabled "true"^^xsd:boolean ;
-   rdfs:comment "" ;
-   rdfs:label "Jugador_4" ;
-   rdf:type ns1:Imp ;
-   ns1:body [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:IndividualPropertyAtom ;
-                          ns1:propertyPredicate :tiene-jugador ;
-                          ns1:argument1 :y ;
-                          ns1:argument2 :x
-                        ] ;
-              rdf:rest rdf:nil
-            ] ;
-   ns1:head [ rdf:type ns1:AtomList ;
-              rdf:first [ rdf:type ns1:ClassAtom ;
-                          ns1:classPredicate :Jugador ;
-                          ns1:argument1 :x
                         ] ;
               rdf:rest rdf:nil
             ]

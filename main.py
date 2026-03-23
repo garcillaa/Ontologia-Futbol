@@ -63,9 +63,7 @@ def poblar_minimo_para_inferencia(ruta_base: str, ruta_salida: str) -> None:
 
         g.add((evento, RDF.type, OWL.NamedIndividual))
 
-        # Relación 1: Vinicius marca-gol Ev_Gol_1
         g.add((sujeto, relacion_accion, evento))
-        # Relación 2: Ev_Gol_1 gol-provocado-en Clasico_Ida
         g.add((evento, relacion_partido, partido))
 
     g.serialize(destination=ruta_salida, format="turtle")

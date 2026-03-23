@@ -49,12 +49,16 @@ como entrenador y en otro como árbitro.
 ![Diagrama de la ontologia](DiagramaOntologia.png)
 
 ## Estructura del Proyecto:
-* `main.py`: Script principal de Python que realiza el procesamiento y poblado.
+* `.gitignore`: archivo que genera git
+* `DiagramaOntologia.png`: diagrama que abrimos en el README.md
 * `Futbol.ttl`: Ontología base (vacía) con las clases, propiedades y reglas.
-* `jugadoresRelacionEquipos.csv`: Datos de jugadores, entrenadores y equipos.
-* `arbitrajes.csv`: Datos de qué persona arbitra qué partido.
-* `jugadoresRelacionEventoPartido.csv`: Eventos del partido (goles, tarjetas, faltas).
 * `Pipfile` y `Pipfile.lock`: Archivos de gestión de dependencias.
+* `README.md`: archivo donde se explica como usar el repositorio.
+* `main.py`: Script principal de Python que realiza el procesamiento y poblado.
+* `arbitrajes.csv`: Datos de qué persona arbitra qué partido.
+* `jugadoresRelacionEquipos.csv`: Datos de jugadores, entrenadores y equipos.
+* `jugadoresRelacionEventoPartido.csv`: Eventos del partido (goles, tarjetas, faltas).
+
 
 ## Requisitos y Gestor de Dependencias
 
@@ -90,3 +94,38 @@ Pipenv se ha instalado durante la practica con `pip install pipenv`.
     - Podrás observar cómo el sistema ha inferido automáticamente las clases de los individuos
    (ej. quién es Árbitro, quién es Entrenador, qué evento es un Gol) y las relaciones complejas
    de los partidos, resaltadas con fondo amarillo.
+
+## Explicación del codigo
+
+### 1. Lógica de Inserción 
+
+Se lee la ontología base vacía `Futbol.ttl` y se vincula el prefijo vacío `""`a la URI original
+del proyecto (http://www.semanticweb.org/.../untitled-ontology-4/), que encontramos en las primeras
+líneas de codigo de `Futbol.ttl`, debido a que nuestra ontología no tiene nombre asociado en el sistema. 
+Esto garantiza que los individuos generados compartan el mismo espacio de nombres que las reglas
+creadas en Protégé, permitiendo que el razonador los reconozca.
+
+- Se ha realizado en formato Turtle porque de otra manera me daba conflicto.
+
+Todo sujeto u objeto extraído de los CSV se declara inicialmente con el tipo genérico `OWL.NamedIndividual`.
+
+En lugar de asignar clases con sus tipos como Jugador Courtois o Gol Ev_Gol_1, el código
+genera aserciones de propiedades para que pueda inferir los tipos y otras relaciones a
+a partir de esto. Por ejemplo, inserta la relación `Courtois, juega-en-equipo, RealMadrid`.
+Al encender el Reasoner, este utilizará el dominio y rango de juega-en-equipo para inferir
+automáticamente las clases y jerarquías correspondientes.
+
+### 1. Lógica de Separación de Datos
+
+Es la manera más simple que se me ha ocurrido para modelar todas las relaciones en el mínimo número
+de csvs posibles, puesto que hacerlo en 1 todo sería más caótico. De esta manera:
+
+- `jugadoresRelacionEquipos.csv`: Representa las relaciones entre un jugador y su equipo. Además,
+permite gestionar la asignación de posiciones específicas como Defensa o Portero cuando aplica
+para disparar reglas más concretas como ser titular.
+- `arbitrajes.csv`: Aquí se especifican los partidos y los árbitros que los arbitran.
+- `jugadoresRelacionEventoPartido.csv`: Representa los eventos que realiza un jugador en un partido
+específico, de manera que gracias a las reglas de inserción con esta información ya lo tendríamos todo
+conectado. Así se divide en dos partes:
+  - Relación Acción: `Sujeto, Relacion_Sujeto_Evento, Evento_ID` -> Ej: Vinicius marca-gol Ev_Gol_1.
+  - Relación Partido: `Evento_ID, Relacion_Evento_Partido, Partido` -> Ej: Ev_Gol_1 gol-provocado-en Clasico_Ida.

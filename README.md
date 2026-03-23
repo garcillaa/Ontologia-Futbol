@@ -40,7 +40,7 @@ como entrenador y en otro como árbitro.
 * ¿Qué equipo ganó un partido?
 * ¿Qué jugadores han recibido tarjeta amarilla?
 * ¿Qué jugadores han sido expulsados?
-* ¿Cuál es el entrenador de un equipo?
+* ¿Qué partidos pertenecen a una competición?
 * ¿En qué partidos ha jugado un equipo?
 * ¿Qué partidos ha arbitrado un árbitro?
 

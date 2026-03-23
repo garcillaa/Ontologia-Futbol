@@ -53,19 +53,34 @@ def poblar_minimo_para_inferencia(ruta_base: str, ruta_salida: str) -> None:
 
     # 3. LECTURA DEL CSV QUE RELACIONA A LOS JUGADORES CON LOS PARTIDOS Y LOS EVENTOS OCURRIDOS
     df_acciones = pd.read_csv("jugadoresRelacionEventoPartido.csv")
+
     for _, fila in df_acciones.iterrows():
+
         sujeto = URIRef(FUTBOL[fila['Sujeto']])
-        evento = URIRef(FUTBOL[fila['Evento_ID']])
-        partido = URIRef(FUTBOL[fila['Partido']])
-
         relacion_accion = URIRef(FUTBOL[fila['Relacion_Sujeto_Evento']])
-        relacion_partido = URIRef(FUTBOL[fila['Relacion_Evento_Partido']])
 
-        g.add((evento, RDF.type, OWL.NamedIndividual))
+        # Comprobamos si la columna 'Partido' está vacía (NaN)
+        if pd.isna(fila['Partido']):
+            # En estas filas, el nombre del partido está realmente en la columna 'Evento_ID'
+            partido_directo = URIRef(FUTBOL[fila['Evento_ID']])
 
-        g.add((sujeto, relacion_accion, evento))
-        g.add((evento, relacion_partido, partido))
+            # Opcional: Declarar el partido como individuo por si no se ha hecho antes
+            g.add((partido_directo, RDF.type, OWL.NamedIndividual))
 
+            # Añadimos la tripleta directa: ej. (Paco_Botas, juega-como-portero-titular, Trofeo_Vendimia)
+            g.add((sujeto, relacion_accion, partido_directo))
+
+        else:
+            evento = URIRef(FUTBOL[fila['Evento_ID']])
+            partido = URIRef(FUTBOL[fila['Partido']])
+            relacion_partido = URIRef(FUTBOL[fila['Relacion_Evento_Partido']])
+
+            g.add((evento, RDF.type, OWL.NamedIndividual))
+
+            g.add((sujeto, relacion_accion, evento))
+            g.add((evento, relacion_partido, partido))
+
+    # Guardado y mensaje final (exactamente igual que el tuyo)
     g.serialize(destination=ruta_salida, format="turtle")
     print(
         f"Ontología con {len(df_vinculos) + len(df_arbitrajes) + len(df_acciones)} aserciones guardada en: {ruta_salida}")

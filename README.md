@@ -40,7 +40,7 @@ como entrenador y en otro como árbitro.
 * ¿Qué equipo ganó un partido?
 * ¿Qué jugadores han recibido tarjeta amarilla?
 * ¿Qué jugadores han sido expulsados?
-* ¿Cuál es el entrenador de un equipo?
+* ¿Qué partidos pertenecen a una competición?
 * ¿En qué partidos ha jugado un equipo?
 * ¿Qué partidos ha arbitrado un árbitro?
 
@@ -129,3 +129,10 @@ específico, de manera que gracias a las reglas de inserción con esta informaci
 conectado. Así se divide en dos partes:
   - Relación Acción: `Sujeto, Relacion_Sujeto_Evento, Evento_ID` -> Ej: Vinicius marca-gol Ev_Gol_1.
   - Relación Partido: `Evento_ID, Relacion_Evento_Partido, Partido` -> Ej: Ev_Gol_1 gol-provocado-en Clasico_Ida.
+
+## Nota de esta rama
+
+Archivo .ttl donde están todos los individuos necesarios para poner a prueba las
+preguntas, ya están cargados en `Futbol.ttl`. Como hemos modificado los csvs para
+que haya individuos y relaciones suficientes, hemos tenido que modificar también 
+la lectura del csv 3 en el código.
